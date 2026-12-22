@@ -1,1 +1,35 @@
-<div class="table-wrap"><table><thead><tr><th>EMPLOYEE</th><th>EMPLOYEE ID</th><th>DEPARTMENT</th><th>DESIGNATION</th><th>STATUS</th></tr></thead><tbody><% if(!employees.length){ %><tr><td colspan="5" class="empty">No employees found.</td></tr><% } %><% employees.forEach(e=>{ %><tr><td><strong><%= e.first_name ? e.first_name+' '+e.last_name : e.full_name %></strong><small class="subline"><%= e.email || '' %></small></td><td><%= e.employee_code %></td><td><%= e.department_name || e.department || '—' %></td><td><%= e.designation || '—' %></td><td><span class="status <%= (e.employment_status||'Active').toLowerCase().replace(' ','-') %>"><%= e.employment_status || 'Active' %></span></td></tr><% }) %></tbody></table></div>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>EMPLOYEE</th>
+        <th>EMPLOYEE ID</th>
+        <th>DEPARTMENT</th>
+        <th>DESIGNATION</th>
+        <th>STATUS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if(!employees.length){ %>
+      <tr>
+        <td colspan="5" class="empty">No employees found.</td>
+      </tr>
+      <% } %><% employees.forEach(e=>{ %>
+      <tr>
+        <td>
+          <strong><%= e.first_name ? e.first_name+' '+e.last_name : e.full_name %></strong
+          ><small class="subline"><%= e.email || '' %></small>
+        </td>
+        <td><%= e.employee_code %></td>
+        <td><%= e.department_name || e.department || '—' %></td>
+        <td><%= e.designation || '—' %></td>
+        <td>
+          <span class="status <%= (e.employment_status||'Active').toLowerCase().replace(' ','-') %>"
+            ><%= e.employment_status || 'Active' %></span
+          >
+        </td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

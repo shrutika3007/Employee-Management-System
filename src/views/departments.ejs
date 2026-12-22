@@ -1,1 +1,29 @@
-<%- include('partials/head',{title}) %><div class="app-shell"><%- include('partials/sidebar') %><main class="main"><%- include('partials/header') %><section class="content"><% if(error){ %><div class="alert"><%= error %></div><% } %><div class="two-col"><section class="panel"><div class="panel-head"><div><h3>Add department</h3><p>Create an organisation department</p></div></div><form method="post" class="stack"><label>Department name<input name="name" required placeholder="e.g. Marketing"></label><label>Description<input name="description" placeholder="Short description"></label><button class="btn primary">Add department</button></form></section><section class="panel"><div class="panel-head"><div><h3>Departments</h3><p>Manage department list</p></div></div><div class="simple-list"><% departments.forEach(d=>{ %><div class="list-row"><div><strong><%= d.name %></strong><small class="subline"><%= d.description||'No description' %> · <%= d.employee_count %> employees</small></div><form method="post" action="/departments/<%= d.id %>/delete" onsubmit="return confirm('Delete this department? Employees will remain unassigned.')"><button class="danger-link">Delete</button></form></div><% }) %></div></section></div></section></main></div></body></html>
+<%- include('partials/head',{title}) %><div class="app-shell"><%- include('partials/sidebar') %><main class="main"><%- include('partials/header') %><section class="content"><% if(error){ %><div class="alert"><%= error %></div><% } %><div class="two-col">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Add department</h3>
+              <p>Create an organisation department</p>
+            </div>
+          </div>
+          <form method="post" class="stack"><label>Department name<input name="name" required placeholder="e.g. Marketing"></label><label>Description<input name="description" placeholder="Short description"></label><button class="btn primary">Add department</button></form>
+        </section>
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Departments</h3>
+              <p>Manage department list</p>
+            </div>
+          </div>
+          <div class="simple-list"><% departments.forEach(d=>{ %><div class="list-row">
+              <div><strong><%= d.name %></strong><small class="subline"><%= d.description||'No description' %> · <%= d.employee_count %> employees</small></div>
+              <form method="post" action="/departments/<%= d.id %>/delete" onsubmit="return confirm('Delete this department? Employees will remain unassigned.')"><button class="danger-link">Delete</button></form>
+            </div><% }) %></div>
+        </section>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+
+</html>

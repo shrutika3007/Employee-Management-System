@@ -1,1 +1,57 @@
-<%- include('partials/head',{title}) %><div class="app-shell"><%- include('partials/sidebar') %><main class="main"><%- include('partials/header') %><section class="content"><section class="panel"><div class="panel-head"><div><h3>New leave request</h3><p>Record a leave request for an employee</p></div></div><form method="post" class="form-grid compact"><label>Employee<select name="employee_id" required><option value="">Select employee</option><% employees.forEach(e=>{ %><option value="<%= e.id %>"><%= e.employee_code %> — <%= e.first_name %> <%= e.last_name %></option><% }) %></select></label><label>Leave type<select name="leave_type"><option>Casual</option><option>Sick</option><option>Earned</option><option>Other</option></select></label><label>Start date<input type="date" name="start_date" required></label><label>End date<input type="date" name="end_date" required></label><label class="span-two">Reason<input name="reason" placeholder="Reason for leave"></label><div class="form-actions"><button class="btn primary">Submit request</button></div></form></section><section class="panel"><div class="panel-head"><div><h3>Leave requests</h3><p>Review and update request status</p></div></div><div class="table-wrap"><table><thead><tr><th>EMPLOYEE</th><th>TYPE</th><th>DATES</th><th>REASON</th><th>STATUS / ACTION</th></tr></thead><tbody><% leaves.forEach(l=>{ %><tr><td><strong><%= l.full_name %></strong><small class="subline"><%= l.employee_code %></small></td><td><%= l.leave_type %></td><td><%= l.start_date %> – <%= l.end_date %></td><td><%= l.reason||'—' %></td><td><form method="post" action="/leaves/<%= l.id %>/status" class="inline-form"><select name="status"><% ['Pending','Approved','Rejected'].forEach(s=>{ %><option <%= l.status===s?'selected':'' %>><%= s %></option><% }) %></select><button class="btn tiny secondary">Update</button></form></td></tr><% }) %><% if(!leaves.length){ %><tr><td colspan="5" class="empty">No leave requests yet.</td></tr><% } %></tbody></table></div></section></section></main></div></body></html>
+<%- include('partials/head',{title}) %><div class="app-shell"><%- include('partials/sidebar') %><main class="main"><%- include('partials/header') %><section class="content">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>New leave request</h3>
+            <p>Record a leave request for an employee</p>
+          </div>
+        </div>
+        <form method="post" class="form-grid compact"><label>Employee<select name="employee_id" required>
+              <option value="">Select employee</option><% employees.forEach(e=>{ %><option value="<%= e.id %>"><%= e.employee_code %> — <%= e.first_name %> <%= e.last_name %></option><% }) %>
+            </select></label><label>Leave type<select name="leave_type">
+              <option>Casual</option>
+              <option>Sick</option>
+              <option>Earned</option>
+              <option>Other</option>
+            </select></label><label>Start date<input type="date" name="start_date" required></label><label>End date<input type="date" name="end_date" required></label><label class="span-two">Reason<input name="reason" placeholder="Reason for leave"></label>
+          <div class="form-actions"><button class="btn primary">Submit request</button></div>
+        </form>
+      </section>
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Leave requests</h3>
+            <p>Review and update request status</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>EMPLOYEE</th>
+                <th>TYPE</th>
+                <th>DATES</th>
+                <th>REASON</th>
+                <th>STATUS / ACTION</th>
+              </tr>
+            </thead>
+            <tbody><% leaves.forEach(l=>{ %><tr>
+                <td><strong><%= l.full_name %></strong><small class="subline"><%= l.employee_code %></small></td>
+                <td><%= l.leave_type %></td>
+                <td><%= l.start_date %> – <%= l.end_date %></td>
+                <td><%= l.reason||'—' %></td>
+                <td>
+                  <form method="post" action="/leaves/<%= l.id %>/status" class="inline-form"><select name="status"><% ['Pending','Approved','Rejected'].forEach(s=>{ %><option <%= l.status===s?'selected':'' %>><%= s %></option><% }) %></select><button class="btn tiny secondary">Update</button></form>
+                </td>
+              </tr><% }) %><% if(!leaves.length){ %><tr>
+                <td colspan="5" class="empty">No leave requests yet.</td>
+              </tr><% } %></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+</div>
+</body>
+
+</html>

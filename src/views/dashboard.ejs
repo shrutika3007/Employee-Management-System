@@ -1,6 +1,27 @@
-<%- include('partials/head',{title}) %><div class="app-shell"><%- include('partials/sidebar') %><main class="main"><%- include('partials/header') %><section class="content"><div class="welcome"><div><h2>Good to see you, <%= admin.name.split(' ')[0] %>.</h2><p>Here is your workforce overview.</p></div><a class="btn primary" href="/employees/new">＋ Add employee</a></div><div class="stats-grid">
-<div class="stat-card"><span class="stat-icon purple">♙</span><span class="stat-label">Total employees</span><strong><%= stats.totalEmployees %></strong><small>Currently employed</small></div>
-<div class="stat-card"><span class="stat-icon blue">▤</span><span class="stat-label">Departments</span><strong><%= stats.departments %></strong><small>Across the organisation</small></div>
-<div class="stat-card"><span class="stat-icon orange">▣</span><span class="stat-label">Pending leaves</span><strong><%= stats.pendingLeaves %></strong><small>Awaiting a decision</small></div>
-<div class="stat-card"><span class="stat-icon green">◷</span><span class="stat-label">Present today</span><strong><%= stats.presentToday %></strong><small>Present or working remotely</small></div></div>
-<section class="panel"><div class="panel-head"><div><h3>Recently added employees</h3><p>Latest employee records in your system</p></div><a class="text-link" href="/employees">View all →</a></div><%- include('employees/table',{employees:recent}) %></section></section></main></div></body></html>
+<%- include('partials/head',{title}) %><div class="app-shell"><%- include('partials/sidebar') %><main class="main"><%- include('partials/header') %><section class="content">
+      <div class="welcome">
+        <div>
+          <h2>Good to see you, <%= admin.name.split(' ')[0] %>.</h2>
+          <p>Here is your workforce overview.</p>
+        </div><a class="btn primary" href="/employees/new">＋ Add employee</a>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><span class="stat-icon purple">♙</span><span class="stat-label">Total employees</span><strong><%= stats.totalEmployees %></strong><small>Currently employed</small></div>
+        <div class="stat-card"><span class="stat-icon blue">▤</span><span class="stat-label">Departments</span><strong><%= stats.departments %></strong><small>Across the organisation</small></div>
+        <div class="stat-card"><span class="stat-icon orange">▣</span><span class="stat-label">Pending leaves</span><strong><%= stats.pendingLeaves %></strong><small>Awaiting a decision</small></div>
+        <div class="stat-card"><span class="stat-icon green">◷</span><span class="stat-label">Present today</span><strong><%= stats.presentToday %></strong><small>Present or working remotely</small></div>
+      </div>
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Recently added employees</h3>
+            <p>Latest employee records in your system</p>
+          </div><a class="text-link" href="/employees">View all →</a>
+        </div><%- include('employees/table',{employees:recent}) %>
+      </section>
+    </section>
+  </main>
+</div>
+</body>
+
+</html>

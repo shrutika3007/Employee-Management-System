@@ -1,1 +1,15 @@
-<header class="topbar"><div><span class="eyebrow">PEOPLEDESK / <%= title.toUpperCase() %></span><h1><%= title %></h1></div><div class="top-actions"><span class="today"><%= new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}) %></span><div class="avatar small"><%= admin.name.charAt(0).toUpperCase() %></div></div></header>
+<header class="topbar">
+  <div>
+    <span class="eyebrow"
+      >PEOPLEDESK /
+      <%= title.toUpperCase() %></span
+    >
+    <h1><%= title %></h1>
+  </div>
+  <div class="top-actions">
+    <span class="today"
+      ><%= new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}) %></span
+    >
+    <div class="avatar small"><%= admin.name.charAt(0).toUpperCase() %></div>
+  </div>
+</header>
