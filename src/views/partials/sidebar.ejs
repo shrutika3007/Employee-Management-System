@@ -1,0 +1,8 @@
+<aside class="sidebar"><a class="brand" href="/">◈ <span>PeopleDesk</span></a><div class="nav-label">WORKSPACE</div>
+<a class="<%= currentPath==='/'?'active':'' %>" href="/">▦ <span>Dashboard</span></a>
+<a class="<%= currentPath.startsWith('/employees')?'active':'' %>" href="/employees">♙ <span>Employees</span></a>
+<a class="<%= currentPath.startsWith('/departments')?'active':'' %>" href="/departments">▤ <span>Departments</span></a>
+<a class="<%= currentPath.startsWith('/attendance')?'active':'' %>" href="/attendance">◷ <span>Attendance</span></a>
+<a class="<%= currentPath.startsWith('/leaves')?'active':'' %>" href="/leaves">▣ <span>Leave requests</span></a>
+<a class="<%= currentPath.startsWith('/salaries')?'active':'' %>" href="/salaries">₹ <span>Salary records</span></a>
+<div class="sidebar-bottom"><div class="avatar"><%= admin ? admin.name.charAt(0).toUpperCase() : 'A' %></div><div class="admin-info"><strong><%= admin ? admin.name : 'Administrator' %></strong><small>System admin</small></div><form action="/logout" method="post"><button class="logout" title="Log out">↪</button></form></div></aside>
